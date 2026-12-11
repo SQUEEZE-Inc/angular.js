@@ -1,0 +1,22 @@
+name: Verify legacy test configuration
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verification.yml'
+      - 'scripts/verify.sh'
+      - 'Gruntfile.js'
+
+permissions:
+  contents: read
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash scripts/verify.sh config "$GITHUB_SHA"

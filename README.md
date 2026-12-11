@@ -104,3 +104,12 @@ AngularJS has Dependency Injection, i.e. it takes care of providing all the nece
 to its controllers and services whenever required. This helps in making the AngularJS code ready for
 unit testing by making use of mock dependencies created and injected. This makes AngularJS more
 modular and easily testable thus in turn helping a team create more robust applications.
+
+## 検証コマンド
+
+- `bash scripts/verify.sh config` — `node --check Gruntfile.js`
+- `bash scripts/verify.sh test` — `yarn test-i18n`
+
+PRの静的検証にはNode.js 22を使います。既存テストを実行する場合はNode 8、Yarn 1、既存のi18n用依存関係を準備してください。静的検証の成功でブラウザの挙動の検証を代替することはできません。
+
+最後の引数で対象の完全なSHAを指定できます。結果には実行SHA、コマンド、終了コードを記録します。
